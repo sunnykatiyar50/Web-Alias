@@ -67,14 +67,23 @@ function build() {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   console.log('\n📦 Creating versioned releases...');
 
-  const { execSync } = require('child_process');
+  const { execFileSync } = require('child_process');
   for (const browser of BROWSERS) {
     const zipName = `web-alias-${browser}-v${pkg.version}.zip`;
     const zipPath = path.join(releasesDir, zipName);
     const distDir = path.join(DIST, browser);
     
     try {
-      execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${distDir}\\*' -DestinationPath '${zipPath}' -Force"`);
+      // Zip entries must use forward slashes (AMO rejects "icons\icon.png").
+      // Windows PowerShell 5.1's Compress-Archive writes backslashes, so use
+      // Windows' bsdtar (System32\tar.exe, not Git's GNU tar) or `zip` elsewhere.
+      const entries = fs.readdirSync(distDir);
+      if (process.platform === 'win32') {
+        const tar = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+        execFileSync(tar, ['-a', '-c', '-f', zipPath, '-C', distDir, ...entries]);
+      } else {
+        execFileSync('zip', ['-r', '-q', zipPath, ...entries], { cwd: distDir });
+      }
       console.log(`  ✅ ${zipName}`);
     } catch (err) {
       console.error(`  ❌ Failed to create zip for ${browser}: ${err.message}`);
