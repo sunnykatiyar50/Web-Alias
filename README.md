@@ -9,6 +9,7 @@ Assign short aliases to URLs and navigate instantly via the address bar.
 - **Import / Export** — Backup and restore aliases as JSON (Export now auto‑closes the popup)
 - **Themes** — Follows system preference (dark/light) with manual toggle
 - **Keyboard shortcut** — `Ctrl+Shift+S` to open the popup
+- **Quick launcher** — `Alt+K` opens a spotlight-style box: type `gh` + Enter, or `cis` + Space + your search (no `b` needed)
 - **Search‑engine aliases** — Use `%s` in an alias URL to perform a quick search (e.g. `google.com/search?q=%s`)
 - **Compact grid view** — Toggle between list and grid layouts with the view‑mode button in the popup header
 - **Smart Sorting & Analytics** — Automatically tracks usage so your most frequently used aliases bubble to the top, with options to sort by Recent or A-Z.
@@ -16,7 +17,8 @@ Assign short aliases to URLs and navigate instantly via the address bar.
 
 ## 📖 Usage
 
-- **Address bar:** Type `b` then press Space, then type your alias and Enter
+- **Address bar:** Type `b` then press Space, then type your alias and Enter. For search aliases: `b` Space `cis` Space `your search` — the top line shows **listening…** once the alias is recognised
+- **Quick launcher:** `Alt+K` → type an alias. Space after a search alias locks it into a chip and the rest is your query. `Tab` picks the highlighted alias, `Backspace` on an empty query unlocks it, `Enter` opens in a new tab, `Shift+Enter` replaces the current tab. Change the shortcut at `chrome://extensions/shortcuts`
 - **Popup:** Click the extension icon (or `Ctrl+Shift+S`) to manage aliases
 - **Add alias:** Click **Add** button or press `Ctrl+N` in the popup
 - **Theme toggle:** Click the icon in the header to switch between System, Dark, and Light modes
@@ -55,7 +57,8 @@ This will:
 
 ```
 src/                  # Shared source (both browsers)
-  background.js       # Omnibox handler + install seed
+  background.js       # Omnibox handler, launcher hotkey, install seed
+  launcher/           # Quick launcher window
   popup/              # Popup UI
   utils/              # Storage, favicon, theme utilities
 manifests/            # Browser-specific manifests

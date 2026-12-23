@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Alias — Quick Launch</title>
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <div class="bar">
+    <div id="chip" class="chip hidden">
+      <img id="chip-icon" class="chip__icon" alt="">
+      <span id="chip-name" class="chip__name"></span>
+      <span class="chip__arrow">▸</span>
+    </div>
+    <input id="input" class="bar__input" type="text" autofocus autocomplete="off" spellcheck="false"
+           placeholder="Type an alias… (e.g. gh, or cis + Space + search)">
+  </div>
+
+  <div id="status" class="status" aria-live="polite"></div>
+
+  <ul id="results" class="results" role="listbox"></ul>
+
+  <footer class="hints">
+    <span><kbd>↑</kbd><kbd>↓</kbd> select</span>
+    <span><kbd>Tab</kbd> pick</span>
+    <span><kbd>Enter</kbd> open in new tab</span>
+    <span><kbd>Shift</kbd>+<kbd>Enter</kbd> current tab</span>
+    <span><kbd>Esc</kbd> close</span>
+  </footer>
+
+  <script src="../utils/alias-match.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/favicon.js"></script>
+  <script src="../utils/theme.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>

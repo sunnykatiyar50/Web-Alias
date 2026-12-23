@@ -1,6 +1,6 @@
 {
   "name": "web-alias",
-  "version": "2.0.3",
+  "version": "2.1.0",
   "description": "Web alias manager and URL shortcut launcher. Type a keyword in the address bar to instantly navigate to any saved URL.",
   "private": true,
   "scripts": {

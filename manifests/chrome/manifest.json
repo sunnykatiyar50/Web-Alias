@@ -34,6 +34,13 @@
         "mac": "Command+Shift+S"
       },
       "description": "Open Web Alias popup"
+    },
+    "open-launcher": {
+      "suggested_key": {
+        "default": "Alt+K",
+        "mac": "Alt+K"
+      },
+      "description": "Quick launcher: type an alias (and search text) to open it"
     }
   }
 }
